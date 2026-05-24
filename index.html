@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gentlemen's Barbershop — Brooklyn, NY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a08;
+    --off-black: #111109;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f5efe0;
+    --warm-white: #faf7f0;
+    --red: #8b1a1a;
+    --gray: #6b6b62;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 24px;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 64px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .hero-badge::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 5vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    margin-top: 4px;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(245,239,224,0.7);
+    max-width: 440px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    color: var(--cream);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--gold); border-color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-container {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--black) 0%, transparent 30%);
+  }
+
+  .hero-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.75;
+  }
+
+  /* Barber pole SVG decoration */
+  .hero-pole {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 300px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--red) 0px,
+      var(--red) 20px,
+      white 20px,
+      white 40px,
+      var(--gold) 40px,
+      var(--gold) 60px
+    );
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(139,26,26,0.4);
+    opacity: 0.6;
+  }
+
+  .hero-deco-text {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 10px;
+    white-space: nowrap;
+  }
+
+  /* Scissors illustration */
+  .hero-scissors {
+    position: absolute;
+    bottom: 10%;
+    right: 15%;
+    font-size: 120px;
+    opacity: 0.06;
+    transform: rotate(-30deg);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* SECTION BASE */
+  section { padding: 100px 48px; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -16px;
+  }
+
+  .section-title-block {}
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  /* SERVICES */
+  #services { background: var(--off-black); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    border-bottom: 2px solid transparent;
+    cursor: default;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { background: #141410; }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: rgba(245,239,224,0.55);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .service-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .service-duration {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .service-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--red);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    font-weight: 600;
+  }
+
+  /* GALLERY */
+  #gallery { background: var(--black); padding-bottom: 80px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 4px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--off-black);
+  }
+
+  .gallery-item:first-child {
+    grid-row: 1 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .gallery-item:hover img { transform: scale(1.03); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay-text {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--cream);
+  }
+
+  .gallery-social-note {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .gallery-social-note a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .gallery-social-note a:hover { text-decoration: underline; }
+
+  /* REVIEWS */
+  #reviews {
+    background: var(--off-black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #reviews::before {
+    content: '"';
+    position: absolute;
+    top: -40px;
+    left: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 400px;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: var(--black);
+    padding: 36px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .review-card:hover { border-left-color: var(--gold); }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .review-text {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(245,239,224,0.8);
+    font-style: italic;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .review-author {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .review-source {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--black);
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-frame {
+    background: linear-gradient(135deg, #1a1810, #0e0e0a);
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .about-frame-label {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    background: rgba(10,10,8,0.85);
+    padding: 12px 16px;
+    border-left: 3px solid var(--gold);
+  }
+
+  .about-frame-label-loc {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .about-frame-label-since {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+
+  .about-since {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.15);
+  }
+
+  .about-content {}
+
+  .about-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(245,239,224,0.72);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-highlights {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .highlight-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .highlight-text {
+    font-size: 14px;
+    color: rgba(245,239,224,0.65);
+    line-height: 1.5;
+  }
+
+  /* HOURS */
+  #hours {
+    background: var(--off-black);
+  }
+
+  .hours-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .hours-table {
+    border: 1px solid var(--border);
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    transition: background 0.2s;
+  }
+
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row:hover { background: rgba(201,168,76,0.04); }
+
+  .hours-row.today {
+    background: rgba(201,168,76,0.08);
+  }
+
+  .hours-day {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  .hours-time {
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hours-closed {
+    color: var(--gray);
+    font-style: italic;
+  }
+
+  .today-badge {
+    font-size: 9px;
+    background: var(--gold);
+    color: var(--black);
+    padding: 2px 8px;
+    margin-left: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    vertical-align: middle;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .contact-icon {
+    font-size: 24px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-size: 17px;
+    color: var(--cream);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .contact-value a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value a:hover { color: var(--gold); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: var(--gold);
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: 'BOOK NOW';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(0,0,0,0.06);
+    letter-spacing: 20px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.5);
+    margin-bottom: 16px;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 900;
+    color: var(--black);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .cta-sub {
+    font-size: 18px;
+    color: rgba(0,0,0,0.6);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-dark {
+    background: var(--black);
+    color: var(--gold);
+    padding: 18px 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-dark:hover {
+    background: #1a1810;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .btn-call {
+    background: transparent;
+    border: 2px solid rgba(0,0,0,0.3);
+    color: var(--black);
+    padding: 16px 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn-call:hover {
+    background: rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+
+  /* SOCIAL LINKS */
+  .social-strip {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .social-link {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .social-link:hover { color: var(--gold); }
+
+  .social-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,239,224,0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--off-black);
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .footer-address {
+    font-size: 12px;
+    color: var(--gray);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hero-badge { animation: fadeIn 0.8s ease both; }
+  .hero-title { animation: fadeUp 0.8s ease 0.15s both; }
+  .hero-subtitle { animation: fadeUp 0.8s ease 0.25s both; }
+  .hero-desc { animation: fadeUp 0.8s ease 0.35s both; }
+  .hero-actions { animation: fadeUp 0.8s ease 0.45s both; }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 200px; }
+
+    .stats-bar { grid-template-columns: 2fr 2fr; padding: 24px; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-right: none; border-top: 1px solid var(--border); }
+    .stat-item:nth-child(4) { border-top: 1px solid var(--border); }
+
+    section { padding: 60px 24px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    #about { grid-template-columns: 1fr; }
+    .hours-content { grid-template-columns: 1fr; }
+    .cta-banner { padding: 60px 24px; }
+    .social-strip { flex-direction: column; gap: 20px; text-align: center; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-address { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">💈 Gentlemen's</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#hours">Contact</a></li>
+    <li><a href="https://gentlemensbarbershopbrooklyn.booksy.com/a/" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <span class="hero-badge">Est. 2016 · Williamsburg, Brooklyn</span>
+    <h1 class="hero-title">
+      The <em>Art</em><br>of the<br>Perfect Cut
+    </h1>
+    <p class="hero-subtitle">Gentlemen's Barbershop</p>
+    <p class="hero-desc">
+      Brooklyn's premier luxury grooming destination. Precision haircuts, hot towel straight razor shaves, and expert beard sculpting — all with complimentary whiskey and beer.
+    </p>
+    <div class="hero-actions">
+      <a href="https://gentlemensbarbershopbrooklyn.booksy.com/a/" target="_blank" class="btn-primary">Book Your Appointment</a>
+      <a href="tel:+19174153266" class="btn-secondary">Call (917) 415-3266</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-container">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/biz_photo/e429db8952f34353a74d5d22203bf6-gentlemen-s-barbershop-biz-photo-be6f1782ec1e489683d18123c5feb9-booksy.jpeg" alt="Gentlemen's Barbershop" loading="eager">
+    </div>
+    <div class="hero-deco-text">BROOKLYN</div>
+    <div class="hero-pole"></div>
+    <div class="hero-scissors">✂️</div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">4.8★</div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">650+</div>
+    <div class="stat-label">Reviews</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">2016</div>
+    <div class="stat-label">Est. Brooklyn</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">12</div>
+    <div class="stat-label">Elite Services</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <p class="section-eyebrow">Elite Menu</p>
+      <h2 class="section-title">Gentlemen's Services</h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-badge">Most Popular</div>
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Signature Haircut</div>
+      <div class="service-desc">Precision fade, taper, or classic cut tailored to your style. Includes hot towel & wash upon request.</div>
+      <div class="service-price-row">
+        <span class="service-price">$70</span>
+        <span class="service-duration">30 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <div class="service-name">Precision Scissor Cut</div>
+      <div class="service-desc">Hand-crafted scissor work for a refined, natural finish. Ideal for longer styles and texture.</div>
+      <div class="service-price-row">
+        <span class="service-price">$80</span>
+        <span class="service-duration">30 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🪒</div>
+      <div class="service-name">Haircut & Beard Experience</div>
+      <div class="service-desc">The complete gentleman's grooming — sharp cut paired with expert beard sculpting and shaping.</div>
+      <div class="service-price-row">
+        <span class="service-price">$115</span>
+        <span class="service-duration">40 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-badge">Best Value</div>
+      <div class="service-icon">👑</div>
+      <div class="service-name">Executive Grooming Experience</div>
+      <div class="service-desc">Full luxury session — premium haircut, beard service, hot towel, scalp massage, and complimentary drink.</div>
+      <div class="service-price-row">
+        <span class="service-price">$170</span>
+        <span class="service-duration">1 hour</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🔥</div>
+      <div class="service-name">Hot Towel Straight Razor Shave</div>
+      <div class="service-desc">Traditional straight razor shave with aromatic hot towel wrap. A timeless barbershop ritual.</div>
+      <div class="service-price-row">
+        <span class="service-price">$75</span>
+        <span class="service-duration">30 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💈</div>
+      <div class="service-name">Beard Trim & Shape</div>
+      <div class="service-desc">Expert beard sculpting, edging and line-up. Keeps you looking sharp between full appointments.</div>
+      <div class="service-price-row">
+        <span class="service-price">$45</span>
+        <span class="service-duration">20 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💇</div>
+      <div class="service-name">Clipper Haircut</div>
+      <div class="service-desc">Clean, efficient clipper cut. Sharp fade and taper with classic finish.</div>
+      <div class="service-price-row">
+        <span class="service-price">$50</span>
+        <span class="service-duration">20 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Scissor Cut & Beard Experience</div>
+      <div class="service-desc">Scissor craftsmanship combined with premium beard grooming for the discerning gentleman.</div>
+      <div class="service-price-row">
+        <span class="service-price">$125</span>
+        <span class="service-duration">45 min</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Long Hair Specialist Cut</div>
+      <div class="service-desc">Specialized cuts for longer styles with expert texture, layering and form shaping.</div>
+      <div class="service-price-row">
+        <span class="service-price">$90</span>
+        <span class="service-duration">40 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px; text-align: center;">
+    <p style="color: var(--gray); font-size: 14px; margin-bottom: 24px; letter-spacing: 1px;">All services include a complimentary hot towel & drinks upon request · Walk-ins Welcome</p>
+    <a href="https://gentlemensbarbershopbrooklyn.booksy.com/a/" target="_blank" class="btn-primary">View Full Menu & Book Online</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <p class="section-eyebrow">The Work</p>
+      <h2 class="section-title">Cuts & Craftsmanship</h2>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/12b54a8dd2cf449ca6447a30dde49226.jpeg" alt="Signature Skin Fade" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">Signature Skin Fade · Michael Barber</span>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/021ffde4426b4adbb69a4ec40f42a5c5.jpeg" alt="Classic Taper" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">Classic Taper</span>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/be07bcd924854103883a10cbe15ee7dd.jpeg" alt="Haircut & Beard Experience" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">Haircut & Beard Experience</span>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/eb9cced81cc14b2cada09973010f3e79.jpeg" alt="Hot Towel Straight Razor Shave" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">Hot Towel Straight Razor Shave</span>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/0ea70efd2fbc4e9596bd2be0ff14300a.jpeg" alt="Executive Grooming Experience" loading="lazy">
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">Executive Grooming Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="gallery-social-note">
+    See 1,200+ posts on Instagram 
+    <a href="https://www.instagram.com/gentlemensbarbershopbrooklyn/" target="_blank">@gentlemensbarbershopbrooklyn</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.facebook.com/GentlemensBarbershopBrooklyn/" target="_blank">Facebook</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.youtube.com/@mikebak9743" target="_blank">YouTube</a>
+  </p>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <p class="section-eyebrow">What Clients Say</p>
+      <h2 class="section-title">4.8 Stars · 650+ Reviews</h2>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Michael got me right with a fire haircut. He has his own original products too. I got the pomade and it is the best I've ever used. Would give 10 stars if I could!"</p>
+      <div class="review-author">Google Review</div>
+      <div class="review-source">Verified · Google Maps</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The haircut and beard trim were absolutely top-tier — you can really feel the precision and luxury. The fade came out sharp, my beard was shaped exactly how I wanted. Definitely the best luxury grooming spot in Brooklyn."</p>
+      <div class="review-author">Google Review</div>
+      <div class="review-source">Verified · Google Maps</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Awesome haircut. The fade is razor-sharp, super clean and blends flawlessly into the top. The barber clearly paid attention to detail — everything from the taper to the shape around the ears is perfectly executed."</p>
+      <div class="review-author">Google Review</div>
+      <div class="review-source">Verified · Google Maps</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Great experience. The shop was spotless and the vibe was relaxed. Solid haircut at a price that felt very affordable. Easy to walk in on my way home. I'll definitely come back."</p>
+      <div class="review-author">Google Review</div>
+      <div class="review-source">Verified · Google Maps</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The staff made me feel comfortable right away. The shop is spotlessly clean and the modern ambiance is relaxing. Prices are very reasonable for the quality, and I walked out feeling great."</p>
+      <div class="review-author">Google Review</div>
+      <div class="review-source">Verified · Google Maps</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Consistently great service and haircuts from Michael. Proud client! I always leave with a fresh, sharp cut. The grooming here always leaves me looking great."</p>
+      <div class="review-author">Booksy Client</div>
+      <div class="review-source">Verified · Booksy · 4.9/5</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding: 100px 48px;">
+  <div class="about-visual">
+    <div class="about-frame">
+      <img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/215669/service_photos/07171462724945b48f424e7b705cbcd0.jpeg" alt="Gentlemen's Barbershop Brooklyn" loading="lazy">
+      <div class="about-frame-label">
+        <div class="about-frame-label-loc">Williamsburg, Brooklyn</div>
+        <div class="about-frame-label-since">Est. 2016</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-title-block">
+      <p class="section-eyebrow">Our Story</p>
+      <h2 class="section-title" style="margin-bottom: 20px;">Brooklyn's Premier<br>Luxury Grooming</h2>
+    </div>
+    <div class="gold-divider"></div>
+    <p>Founded in 2016 by Michael Barber, Gentlemen's Barbershop was born from a simple belief: every man deserves an exceptional grooming experience. What began as a neighborhood shop near the Montrose L stop has grown into East Williamsburg's most celebrated barbershop.</p>
+    <p>We blend classic barbering traditions — hot towel straight razor shaves, precise fades, scissor artistry — with a modern luxury atmosphere. Warm leather seating, clean contemporary design, and complimentary drinks set the tone from the moment you walk in.</p>
+    <p>Our signature pomade and grooming products, crafted in-house by Michael, extend the barbershop experience into your daily routine.</p>
+
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">Asian-owned & veteran-owned</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">LGBTQ+ friendly environment</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">Complimentary whiskey & beer</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">In-house grooming products</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">Walk-ins always welcome</div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-dot"></div>
+        <div class="highlight-text">Loyalty program available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section id="hours">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">Hours & Contact</h2>
+    </div>
+  </div>
+
+  <div class="hours-content">
+    <div>
+      <div class="hours-table">
+        <div class="hours-row">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">10:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row today">
+          <span class="hours-day">Tuesday <span class="today-badge">TODAY</span></span>
+          <span class="hours-time">10:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">10:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Thursday</span>
+          <span class="hours-time">10:00 AM – 7:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">10:00 AM – 5:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time hours-closed">Closed</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">9:30 AM – 5:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">
+            <a href="https://maps.google.com/?q=205+Johnson+Ave+Brooklyn+NY+11206" target="_blank">
+              205 Johnson Ave<br>Brooklyn, NY 11206<br>East Williamsburg
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">
+            <a href="tel:+19174153266">(917) 415-3266</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:gentlemensbarbershopusa1inc@gmail.com">gentlemensbarbershopusa1inc<br>@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🚇</div>
+        <div>
+          <div class="contact-label">Getting Here</div>
+          <div class="contact-value" style="color: rgba(245,239,224,0.6); font-size: 15px;">
+            Near Montrose Ave (L train)<br>Parking available nearby
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <p class="cta-eyebrow">Ready for Your Best Cut?</p>
+  <h2 class="cta-title">Book Your Appointment Today</h2>
+  <p class="cta-sub">Walk-ins always welcome · Online booking available 24/7</p>
+  <div class="cta-buttons">
+    <a href="https://gentlemensbarbershopbrooklyn.booksy.com/a/" target="_blank" class="btn-dark">Book Online via Booksy</a>
+    <a href="tel:+19174153266" class="btn-call">📞 Call (917) 415-3266</a>
+  </div>
+</div>
+
+<!-- SOCIAL STRIP -->
+<div class="social-strip">
+  <span class="social-label">Follow the Craft</span>
+  <div class="social-links">
+    <a href="https://www.instagram.com/gentlemensbarbershopbrooklyn/" target="_blank" class="social-link">Instagram</a>
+    <a href="https://www.facebook.com/GentlemensBarbershopBrooklyn/" target="_blank" class="social-link">Facebook</a>
+    <a href="https://www.youtube.com/@mikebak9743" target="_blank" class="social-link">YouTube</a>
+    <a href="https://www.pinterest.com/gentlemensbarbershopusa1inc/" target="_blank" class="social-link">Pinterest</a>
+  </div>
+  <span class="social-label">@gentlemensbarbershopbrooklyn</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">💈 Gentlemen's Barbershop</div>
+  <div class="footer-copy">© 2025 Gentlemen's Barbershop · Brooklyn, NY</div>
+  <div class="footer-address">205 Johnson Ave, Brooklyn, NY 11206<br>(917) 415-3266</div>
+</footer>
+
+<script>
+  // Update "TODAY" badge dynamically
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-day').forEach(el => {
+    el.closest('.hours-row').classList.remove('today');
+    if (el.textContent.trim().startsWith(today)) {
+      el.closest('.hours-row').classList.add('today');
+      if (!el.querySelector('.today-badge')) {
+        const badge = document.createElement('span');
+        badge.className = 'today-badge';
+        badge.textContent = 'TODAY';
+        el.appendChild(badge);
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
